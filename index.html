@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#5c1e26" />
+  <meta property="og:title" content="César &amp; Ximena — Para ti ♥" />
+  <meta property="og:description" content="Tengo algo bonito preparado para este 16 de diciembre..." />
+  <title>César &amp; Ximena ♥</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235c1e26'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='%23f6f1e7'%3E%E2%99%A5%3C/text%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./src/estilos/principal.css" />
+
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background-color: #5c1e26;
+    }
+    body:not(.app-lista) #pantallas,
+    body:not(.app-lista) header {
+      opacity: 0;
+      visibility: hidden;
+    }
+    #portadaBienvenida {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #5c1e26;
+      color: #f6f1e7;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <main id="app" class="relative mx-auto w-full max-w-md overflow-hidden shadow-2xl">
+    <!-- Fase 1: Portada invertida (fondo borgoña, texto color papel crema) -->
+    <div
+      id="portadaBienvenida"
+      role="button"
+      tabindex="0"
+      aria-label="Pulsa en cualquier lugar para continuar"
+      class="portada-invertida barra-superior-segura zona-segura-abajo absolute inset-0 z-40 flex cursor-pointer flex-col items-center justify-between px-8 py-12 text-center"
+    >
+      <div aria-hidden="true"></div>
+
+      <div class="flex flex-col items-center">
+        <h2 class="fuente-pluma flex flex-col items-center font-normal text-[#f6f1e7]">
+          <span class="nombre-portada">César</span>
+          <span class="fuente-editorial my-1 text-2xl italic text-[#d8b878]">&amp;</span>
+          <span class="nombre-portada">Ximena</span>
+        </h2>
+      </div>
+
+      <p class="aviso-pulsa text-xs font-medium tracking-[0.2em] text-[#f6f1e7]/65 uppercase">
+        Pulsa para continuar
+      </p>
+    </div>
+
+    <!-- Barra de progreso superior -->
+    <header class="barra-superior-segura pointer-events-none absolute inset-x-0 top-0 z-30 bg-gradient-to-b from-[#f6f1e7] via-[#f6f1e7]/85 to-transparent px-5 pb-5 pt-3">
+      <div class="grid grid-cols-4 gap-1.5" aria-hidden="true">
+        <div class="barra-progreso activa"></div>
+        <div class="barra-progreso"></div>
+        <div class="barra-progreso"></div>
+        <div class="barra-progreso"></div>
+      </div>
+    </header>
+
+    <!-- Pantalla 0 (inicio) directo en index.html; las demás se agregan desde src/pantallas/ -->
+    <div id="pantallas" class="relative h-full w-full">
+      <section class="pantalla activa zona-segura-arriba zona-segura-abajo flex flex-col justify-between gap-4 px-6" data-pantalla="0">
+        <div class="inicio-grid flex flex-1 flex-col items-center justify-center gap-4 text-center">
+
+          <div class="inicio-texto">
+            <h1 data-revelar data-retraso="0.08" class="fuente-editorial mx-auto max-w-xs text-[1.45rem] leading-snug font-semibold tracking-tight text-[#5c1e26]">
+              Mi amorrr, ya son dos añitos juntitos, por eso hoy quiero invitarte a pasar un momento muy especial
+            </h1>
+            <p data-revelar data-retraso="0.18" class="fuente-manuscrita mt-1 text-lg text-[#8d6b38]">
+              (sí, ya me aguantaste todo este tiempo jaja)
+            </p>
+          </div>
+
+          <!-- Polaroid con cinta washi -->
+          <div data-revelar data-retraso="0.28" class="inicio-polaroid relative my-1">
+            <div class="cinta-washi pointer-events-none absolute -top-2.5 left-1/2 z-10 h-5 w-20 -translate-x-1/2 rounded-xs"></div>
+            <div class="polaroid w-48 rounded-sm p-2.5 pb-3.5">
+              <div class="relative h-40 w-full overflow-hidden bg-[#ebe3d5]">
+                <img
+                  id="fotoPareja"
+                  src="./assets/fotos/gabitomirando1.webp"
+                  alt="Nuestra foto"
+                  class="hidden h-full w-full object-cover object-top"
+                />
+                <div id="fotoPlaceholder" class="flex h-full w-full flex-col items-center justify-center px-4 text-center">
+                  <p class="fuente-editorial text-base italic text-[#5c1e26]">Tu foto aquí</p>
+                  <p class="mt-1 text-[11px] text-[#7a655e]">public/assets/fotos/gabitomirando1.webp</p>
+                </div>
+              </div>
+              <p class="fuente-manuscrita mt-2.5 text-[15px] leading-tight text-[#5c1e26]">Desde el primer día te veo así con ojitos de un niño enamorado ♥</p>
+            </div>
+          </div>
+
+          <!-- Contador minimalista -->
+          <div id="contador" class="inicio-contador grid w-full max-w-xs grid-cols-4 divide-x divide-[#b58d47]/25 border-y border-[#b58d47]/25 py-2.5 text-center">
+            <div>
+              <p id="dias" class="fuente-editorial tabular-nums text-[1.7rem] leading-none font-semibold text-[#5c1e26]">0</p>
+              <p class="mt-1 text-[9px] font-medium uppercase tracking-[0.2em] text-[#7a655e]">Días</p>
+            </div>
+            <div>
+              <p id="horas" class="fuente-editorial tabular-nums text-[1.7rem] leading-none font-medium text-[#3a2a26]">00</p>
+              <p class="mt-1 text-[9px] font-medium uppercase tracking-[0.2em] text-[#7a655e]">Horas</p>
+            </div>
+            <div>
+              <p id="minutos" class="fuente-editorial tabular-nums text-[1.7rem] leading-none font-medium text-[#3a2a26]">00</p>
+              <p class="mt-1 text-[9px] font-medium uppercase tracking-[0.2em] text-[#7a655e]">Min</p>
+            </div>
+            <div>
+              <p id="segundos" class="fuente-editorial tabular-nums text-[1.7rem] leading-none font-medium text-[#3a2a26]">00</p>
+              <p class="mt-1 text-[9px] font-medium uppercase tracking-[0.2em] text-[#7a655e]">Seg</p>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          data-ir-pantalla="1"
+          class="boton-app mt-2 inline-flex shrink-0 items-center justify-center gap-2.5 self-center rounded-full border border-[#b58d47]/45 bg-[#fffdf8]/85 px-7 py-3 text-[#5c1e26] shadow-xs"
+        >
+          <span class="fuente-editorial text-[19px] font-semibold italic tracking-wide">Ven, sígueme</span>
+          <svg
+            class="flecha-palpita h-3.5 w-3.5 text-[#8d6b38]"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 8h10M9 4l4 4-4 4" />
+          </svg>
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- Audio (se activa en Safari al tocar "¡Sí, obvio!") -->
+  <audio id="musicaFondo" src="./assets/cancion.mp3" preload="auto" playsinline></audio>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
