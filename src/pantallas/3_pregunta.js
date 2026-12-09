@@ -1,13 +1,13 @@
 import confetti from 'canvas-confetti';
 
 const MENSAJES_NO = [
-  '¿Segura?',
+  '¿Miedo?',
   'Nop jajaja',
 ];
 
 const NOTAS_TARJETA = [
-  '¿en serio intentaste tocar "No"? jajaja',
-  'última oportunidad antes que desaparezca...',
+  '¿te dio miedito quedar preñado? jajaja',
+  'última chance antes de que ya no puedas escapar...',
 ];
 
 const MAX_INTENTOS_NO = 3;
@@ -81,13 +81,13 @@ export function iniciarPantallaPregunta(contenedor, irAPantalla) {
         }, 320);
 
         if (etiquetaPregunta) {
-          etiquetaPregunta.textContent = 'Modo sin escapatoria ♥';
+          etiquetaPregunta.textContent = 'Atrapado ♥';
         }
         if (notaPregunta) {
-          notaPregunta.textContent = 'bueno... oficialmente te quedaste sin opciones jajaja';
+          notaPregunta.textContent = 'oficialmente eres todo mío, no hay escapatoria jajaja';
         }
         if (botonSi) {
-          botonSi.textContent = 'No puedes decir que no mi amorrrrr :)';
+          botonSi.textContent = 'No puedes escapar de mí mi amorrrrr :)';
           botonSi.style.scale = '1.03';
           botonSi.classList.add('py-5', 'shadow-xl');
         }
